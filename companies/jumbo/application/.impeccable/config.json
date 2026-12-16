@@ -1,0 +1,14 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "overused-font",
+        "value": "roboto",
+        "createdAt": "2026-12-16T06:23:37.317Z",
+        "reason": "Claude: PDF export uses pdfmake's bundled Roboto; HTML pages match it so screen and PDF look the same"
+      }
+    ]
+  }
+}

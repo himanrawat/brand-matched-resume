@@ -1,0 +1,3 @@
+[submodule "tools/extract-design-system"]
+	path = tools/extract-design-system
+	url = https://github.com/arvindrk/extract-design-system.git

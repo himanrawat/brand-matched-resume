@@ -1,0 +1,48 @@
+{
+  "source": {
+    "url": "https://nl.jobs.jumbo.com/vestiging/jumbo-kantoor-veghel/",
+    "extractedAt": "2026-12-16T05:34:34.906Z",
+    "extractor": "dembrandt"
+  },
+  "colors": {
+    "secondary": "rgb(0, 0, 0)",
+    "palette": [
+      "rgb(0, 0, 0)"
+    ],
+    "cssVariables": {}
+  },
+  "typography": {
+    "headingFont": "Jumbo Mindset Slim",
+    "bodyFont": "Jumbo Mindset Slim"
+  },
+  "spacing": {
+    "scale": [
+      "1px",
+      "2px",
+      "3px",
+      "4px",
+      "5px",
+      "6px",
+      "7px",
+      "8px",
+      "10px",
+      "12px",
+      "15px",
+      "16px",
+      "20px",
+      "25px",
+      "28px",
+      "30px",
+      "32px",
+      "40px",
+      "52px",
+      "64px"
+    ]
+  },
+  "radius": {
+    "scale": []
+  },
+  "shadows": {
+    "scale": []
+  }
+}

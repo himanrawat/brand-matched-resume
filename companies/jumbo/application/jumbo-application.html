@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Himanshu Rawat – Jumbo application</title>
+<meta name="claude:search" content="A job application pack with a two-page CV and a one-page cover letter, shown as A4 paper sheets on a cream background with a yellow and black header. Switch between the CV and the letter with tabs and download either as a PDF. Also called a resume and motivation letter.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,400;0,500;0,700;0,900;1,400&display=swap">
+<style>
+:root{color-scheme:light dark;--yellow:#FFDD00;--gold:#EEB717;--cream:#FCF1D1;--ink:#000;--ink2:#262626;--muted:#595959;--line:#D5D5D5;
+--bg:light-dark(#FCF1D1,#121212);--chrome:#000;--shadow:rgba(75,11,11,0) 0 90px 25px,rgba(75,11,11,.01) 0 57px 23px,rgba(75,11,11,.02) 0 32px 19px,rgba(75,11,11,.03) 0 14px 14px,rgba(75,11,11,.04) 0 4px 8px}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Roboto,system-ui,sans-serif;overflow-x:clip}
+header.bar{position:sticky;top:0;z-index:2;background:var(--chrome);color:#fff;display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;padding:12px clamp(16px,4vw,40px)}
+.who{font-weight:900;font-size:18px;line-height:1.35}.who small{display:block;font-weight:400;font-size:13px;color:#D5D5D5}
+nav{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+button{font:inherit;font-weight:700;font-size:15px;min-height:44px;padding:8px 20px;border-radius:999px;border:0;cursor:pointer;transition:transform .15s ease,background-color .15s ease,color .15s ease}
+button:focus-visible{outline:2px solid var(--yellow);outline-offset:2px}
+.tab{background:transparent;color:#fff;box-shadow:inset 0 0 0 2px #595959}
+.tab[aria-selected=true]{background:#fff;color:#000;box-shadow:inset 0 0 0 2px var(--yellow)}
+.dl{background:var(--gold);color:#000}
+.dl:hover{background:#fff}
+.dl[disabled]{opacity:.6;cursor:progress}
+button:active{transform:scale(.96)}
+@media (prefers-reduced-motion:reduce){button{transition:none}button:active{transform:none}}
+.note{font-size:13px;color:#D5D5D5;width:100%;margin:0}
+.note:empty{display:none}
+main{padding:clamp(16px,4vw,40px) clamp(8px,3vw,40px) 64px}
+.doc[hidden]{display:none}
+.sheet{background:#fff;color:#000;width:100%;max-width:794px;margin:0 auto 32px;border-radius:2px;box-shadow:var(--shadow),0 0 0 1px rgba(0,0,0,.06);overflow:hidden;font-size:13.5px;line-height:1.45}
+.band{background:var(--yellow);padding:36px 48px 24px}
+.band h1{margin:0;font-size:clamp(30px,5vw,40px);line-height:1.05;font-weight:900;letter-spacing:-.01em}
+.band .role{margin:6px 0 10px;font-size:15px;font-weight:500}
+.band .contact{margin:0;font-size:12.5px;display:flex;flex-wrap:wrap;gap:2px 14px}
+.inner{padding:20px 48px 36px}
+.auth{margin:0 0 4px;font-size:12.5px;color:var(--ink2)}
+h2{font-size:14px;font-weight:900;margin:20px 0 8px;padding-bottom:4px;border-bottom:2px solid #000}
+.job{margin:0 0 14px;break-inside:avoid}
+.jh{display:flex;flex-wrap:wrap;justify-content:space-between;gap:0 12px}
+.jh b{font-weight:700}.jh span{color:var(--ink2);white-space:nowrap}
+.ctx{margin:1px 0 4px;color:var(--muted);font-style:italic;font-size:12.5px}
+ul{margin:0;padding-left:16px}li{margin:2px 0}li::marker{color:#000}
+.stack{margin:4px 0 0;font-size:12px;color:var(--ink2)}.stack b{font-weight:700}
+.edu{display:flex;justify-content:space-between;gap:12px;margin:3px 0}
+.skills{display:grid;grid-template-columns:minmax(0,11em) minmax(0,1fr);gap:3px 12px;margin:0}
+.skills dt{font-weight:700}.skills dd{margin:0}
+.letter .inner{padding:28px 56px 44px;font-size:14px;line-height:1.55}
+.letter p{margin:0 0 12px}
+.meta{display:grid;gap:14px;margin-bottom:20px}
+.subj{font-weight:700}
+.pg{border-top:1px dashed var(--line);margin:0;font-size:11px;color:var(--muted);text-align:center;padding:6px}
+.foot{max-width:794px;margin:0 auto;font-size:13px;color:light-dark(#262626,#D5D5D5)}
+@media(max-width:600px){.band{padding:24px 20px 18px}.inner,.letter .inner{padding:16px 20px 28px}.skills{grid-template-columns:minmax(0,1fr)}.skills dd{margin-bottom:6px}}
+</style>
+</head>
+<body>
+<header class="bar">
+  <div class="who">Himanshu Rawat<small>Application · Senior Frontend Platform Engineer · Jumbo</small></div>
+  <nav aria-label="Documents">
+    <button class="tab" id="t-cv" role="tab" aria-selected="true" aria-controls="cv">CV</button>
+    <button class="tab" id="t-cl" role="tab" aria-selected="false" aria-controls="cl">Cover letter</button>
+    <button class="dl" id="dl" hidden>Download PDF</button>
+  </nav>
+  <p class="note" id="note" role="status"></p>
+</header>
+<main>
+  <section class="doc" id="cv" aria-labelledby="t-cv"></section>
+  <section class="doc" id="cl" aria-labelledby="t-cl" hidden></section>
+  <p class="foot">Fonts: Roboto stands in for Jumbo's own typefaces. Colours follow the Jumbo Careers design system: yellow #FFDD00, black and cream.</p>
+</main>
+<script>
+{
+const cv={
+  name:'Himanshu Rawat',
+  role:'Frontend & Design Engineer · Component libraries, design tokens, accessibility',
+  contact:[['Ghaziabad, India'],['+91 99109 78079'],['hello@himanshurawat.in','mailto:hello@himanshurawat.in'],['himanshurawat.in','https://himanshurawat.in'],['linkedin.com/in/rawat-himanshu','https://linkedin.com/in/rawat-himanshu'],['github.com/himanrawat','https://github.com/himanrawat']],
+  auth:'Work authorisation: would require employer sponsorship (highly skilled migrant permit). Willing to relocate to the Netherlands.',
+  profile:'Frontend engineer with 5 years of experience building production interfaces in React, TypeScript and JavaScript. I build the shared pieces other developers rely on: reusable component libraries, design tokens and documented UI patterns, with accessibility and performance built in. I take ownership after release and investigate issues until I understand their root cause.',
+  jobs:[
+    {role:'Design Engineer',org:'Sysmind Tech Pvt. Ltd. (Melp)',dates:'Jan 2025 – present',ctx:'AI-powered workplace collaboration platform',
+     bullets:['Build reusable components and shared design tokens that keep customer, administrator and partner applications consistent.',
+      'Lead frontend implementation of these applications in React, TypeScript and Next.js, including API-driven views for live data, processing states, failures and recovery.',
+      'Define UX acceptance criteria for keyboard behaviour, focus management, responsive layouts and edge cases.',
+      'Guide a five-engineer frontend team, review implementation quality, and resolve technical constraints with Product and Backend.'],
+     stack:'React, TypeScript, Next.js, design tokens, Jest, REST and GraphQL, Figma'},
+    {role:'UI/UX Developer',org:'Webiosis Systems',dates:'Jan 2024 – Jan 2025',ctx:'School ERP platform, zero-to-one, pre-launch',
+     bullets:['Built and documented a React and Tailwind CSS component library for navigation, validation, feedback and responsive behaviour.',
+      'Owned the design-to-code lifecycle, turning academic, financial and administrative workflows into 50+ production-ready screens.',
+      'Designed dashboards, data tables and forms, and aligned them with Backend API contracts for loading, empty, success and failure states.'],
+     stack:'React, TypeScript, Tailwind CSS, Redux, Jest, Figma'},
+    {role:'Web Developer',org:'Yetticate Solutions',dates:'Aug 2021 – Jan 2024',ctx:'Real-estate CRM and internal tooling',
+     bullets:['Delivered CRM and internal-tool interfaces for capturing, reviewing and maintaining customer information.',
+      'Developed reusable React components and responsive Tailwind CSS layouts across customer-facing and administrative screens.',
+      'Connected frontend workflows to backend services with validation messages, submission feedback and error-recovery actions.'],
+     stack:'React, Tailwind CSS, Redux, Jest, REST and GraphQL'}],
+  projects:[
+    {name:'AI Phone Assistant',url:'github.com/himanrawat/phone-assist',
+     bullets:['Tenant and platform dashboards for configuring AI phone assistants, with permission-aware navigation and audit views.',
+      'Real-time voice pipeline with Asterisk and WebSockets, Redis-backed call state and queued post-call processing.'],
+     stack:'Next.js, TypeScript, Node.js (Fastify), PostgreSQL, Redis, BullMQ'},
+    {name:'NextMilestone',url:'nextmilestone.space',
+     bullets:['AI-powered career platform for job discovery, application tracking and career planning, with multi-provider AI integrations, background processing and tenant-scoped access.'],
+     stack:'Next.js, TypeScript, Supabase, OpenAI, Anthropic, Cloudflare R2'},
+    {name:'I Am Art',url:'iamart-git-main-himanrawats-projects.vercel.app',
+     bullets:['Responsive photography portfolio with scroll animation, lazy-loaded galleries and a lightbox slider.'],
+     stack:'HTML5, CSS3, JavaScript, GSAP, Intersection Observer'}],
+  edu:[['M.Sc. in Computer Applications','Swami Vivekanand Subharti University','2022'],
+       ['B.Com.','Sam Higginbottom University of Agriculture, Technology & Sciences','2019'],
+       ['UI/UX Design Bootcamp (course)','upGrad','2024']],
+  skills:[['Languages','JavaScript (ES6+), TypeScript, HTML, CSS'],
+    ['Frontend','React, Next.js, Redux, React Router, Tailwind CSS, state management'],
+    ['Design systems','Reusable component libraries, design tokens, documentation, Figma, developer handoff'],
+    ['Accessibility','WCAG, semantic HTML, keyboard navigation, focus management, responsive UI'],
+    ['Quality','Jest, automated and UI testing, performance optimisation'],
+    ['APIs and backend','REST, GraphQL, Node.js (Fastify), PostgreSQL, Redis, WebSockets'],
+    ['Tools','Git, Vercel, AI-assisted coding tools']]
+};
+const cl={
+  date:'16 December 2026',
+  to:['Jumbo, Tech & Data (Headquarters)','Attn. MarieLouise Schalij, Recruiter','Rijksweg 15','5462 CE Veghel'],
+  subject:'Application for Senior Frontend Platform Engineer (ref. 2026-39145)',
+  greet:'Dear MarieLouise Schalij,',
+  paras:[
+    'At Melp I build the components and design tokens that our customer, administrator and partner applications share, and I write the acceptance criteria other engineers build against. Making other developers faster and their work more consistent is the part of my job I enjoy most. It is also the core of your Senior Frontend Platform Engineer role, which is why I am applying.',
+    'Your vacancy asks for strong JavaScript, TypeScript and Node.js, a focus on developer experience, and Vue and Nuxt, or the will to move to them from React. I have built production interfaces in TypeScript and React for five years. At Webiosis I built and documented a React component library that carried more than 50 screens of a new school ERP. For my AI phone assistant I wrote the real-time backend in Node.js with Fastify, Redis and BullMQ. I have not yet worked with Vue or Nuxt, and I am keen to make that move. At Melp I also guide a five-engineer frontend team and review their work, which fits the coaching and code reviews in your role.',
+    'Your Frontend Platform team works closely with Kompas and the design systems team. That overlap is where I work best: between design decisions and the shared code that carries them into every team. Building tooling behind the digital experiences that millions of Jumbo customers use is the kind of leverage I am looking for next.',
+    'I am based in India and would need sponsorship under the highly skilled migrant scheme. I understand the role offers no relocation support; I would arrange my own move and work partly from the Veghel office. I would welcome a conversation about how I can contribute to your platform. Thank you for your time and consideration.'],
+  close:'Kind regards,',
+  sign:'Himanshu Rawat',
+  from:['Himanshu Rawat','Ghaziabad, India · +91 99109 78079','hello@himanshurawat.in · linkedin.com/in/rawat-himanshu']
+};
+
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const band=(sub)=>`<div class="band"><h1>${esc(cv.name)}</h1><p class="role">${esc(sub)}</p><p class="contact">${cv.contact.map(c=>c[1]?`<a href="${esc(c[1])}" style="color:inherit">${esc(c[0])}</a>`:`<span>${esc(c[0])}</span>`).join('')}</p></div>`;
+const list=a=>`<ul>${a.map(b=>`<li>${esc(b)}</li>`).join('')}</ul>`;
+
+document.getElementById('cv').innerHTML=`<article class="sheet">${band(cv.role)}<div class="inner">
+<p class="auth">${esc(cv.auth)}</p>
+<h2>Profile</h2><p style="margin:0">${esc(cv.profile)}</p>
+<h2>Work experience</h2>${cv.jobs.map(j=>`<div class="job"><div class="jh"><b>${esc(j.role)}, ${esc(j.org)}</b><span>${esc(j.dates)}</span></div><p class="ctx">${esc(j.ctx)}</p>${list(j.bullets)}<p class="stack"><b>Stack:</b> ${esc(j.stack)}</p></div>`).join('')}
+<h2>Projects</h2>${cv.projects.map(p=>`<div class="job"><div class="jh"><b>${esc(p.name)}</b><span>${esc(p.url)}</span></div>${list(p.bullets)}<p class="stack"><b>Stack:</b> ${esc(p.stack)}</p></div>`).join('')}
+<h2>Education</h2>${cv.edu.map(e=>`<div class="edu"><span><b>${esc(e[0])}</b>, ${esc(e[1])}</span><span>${esc(e[2])}</span></div>`).join('')}
+<h2>Skills</h2><dl class="skills">${cv.skills.map(s=>`<dt>${esc(s[0])}</dt><dd>${esc(s[1])}</dd>`).join('')}</dl>
+</div></article>`;
+
+document.getElementById('cl').innerHTML=`<article class="sheet letter">${band('Frontend & Design Engineer')}<div class="inner">
+<div class="meta"><div>${esc(cl.date)}</div><div>${cl.to.map(esc).join('<br>')}</div><div class="subj">${esc(cl.subject)}</div></div>
+<p>${esc(cl.greet)}</p>${cl.paras.map(p=>`<p>${esc(p)}</p>`).join('')}
+<p style="margin-top:20px">${esc(cl.close)}</p><p style="font-weight:700;margin-top:28px">${esc(cl.sign)}</p>
+</div></article>`;
+
+/* tabs */
+const tabs={cv:document.getElementById('t-cv'),cl:document.getElementById('t-cl')};
+let cur='cv';
+const show=k=>{cur=k;for(const [n,b] of Object.entries(tabs)){b.setAttribute('aria-selected',String(n===k));document.getElementById(n).hidden=n!==k;}};
+tabs.cv.addEventListener('click',()=>show('cv'));
+tabs.cl.addEventListener('click',()=>show('cl'));
+if(location.hash==='#cover-letter')show('cl');
+
+/* PDF (pdfmake, real selectable text) */
+const Y='#FFDD00';
+const head=(sub)=>[
+  {text:cv.name,fontSize:28,bold:true,margin:[0,0,0,4]},
+  {text:sub,fontSize:11,margin:[0,0,0,6]},
+  {text:cv.contact.flatMap((c,i)=>[i?{text:'   ·   ',color:'#262626'}:'',c[1]?{text:c[0],link:c[1]}:c[0]]),fontSize:8.5}
+];
+const bandBg=(h)=>(page)=>page===1?{canvas:[{type:'rect',x:0,y:0,w:595.28,h,color:Y}]}:null;
+const H=t=>({stack:[{text:t,bold:true,fontSize:10.5,margin:[0,12,0,3]},{canvas:[{type:'line',x1:0,y1:0,x2:499.28,y2:0,lineWidth:1.5}]}],margin:[0,0,0,5]});
+const sec=(t,items)=>[{stack:[H(t),items[0]],unbreakable:true},...items.slice(1)];
+const row=(l,r)=>({columns:[{text:l,width:'*'},{text:r,width:'auto',color:'#262626'}],columnGap:10});
+const cvDef=()=>({pageSize:'A4',pageMargins:[48,36,48,40],background:bandBg(112),defaultStyle:{font:'Roboto',fontSize:9.5,lineHeight:1.25},
+  info:{title:'Himanshu Rawat – CV',author:'Himanshu Rawat'},
+  content:[...head(cv.role),{text:cv.auth,fontSize:8.5,color:'#262626',margin:[0,30,0,0]},
+    H('Profile'),{text:cv.profile},
+    ...sec('Work experience',cv.jobs.map(j=>({stack:[row({text:[{text:j.role+', ',bold:true},{text:j.org,bold:true}]},j.dates),{text:j.ctx,italics:true,color:'#595959',fontSize:8.5,margin:[0,1,0,3]},{ul:j.bullets,margin:[0,0,0,2]},{text:[{text:'Stack: ',bold:true},j.stack],fontSize:8.5,color:'#262626'}],margin:[0,0,0,8],unbreakable:true}))),
+    ...sec('Projects',cv.projects.map(p=>({stack:[row({text:p.name,bold:true},p.url),{ul:p.bullets,margin:[0,2,0,2]},{text:[{text:'Stack: ',bold:true},p.stack],fontSize:8.5,color:'#262626'}],margin:[0,0,0,8],unbreakable:true}))),
+    ...sec('Education',cv.edu.map(e=>({...row({text:[{text:e[0],bold:true},', '+e[1]]},e[2]),margin:[0,0,0,3]}))),
+    {stack:[H('Skills'),{table:{widths:[95,'*'],body:cv.skills.map(s=>[{text:s[0],bold:true},s[1]])},layout:{defaultBorder:false,paddingLeft:()=>0,paddingRight:()=>8,paddingTop:()=>1.5,paddingBottom:()=>1.5}}],unbreakable:true}],
+  footer:(p,n)=>({text:`Himanshu Rawat – CV · ${p}/${n}`,alignment:'center',fontSize:7.5,color:'#595959',margin:[0,14,0,0]})});
+const clDef=()=>({pageSize:'A4',pageMargins:[56,36,56,44],background:bandBg(112),defaultStyle:{font:'Roboto',fontSize:10.5,lineHeight:1.35},
+  info:{title:'Himanshu Rawat – Cover letter',author:'Himanshu Rawat'},
+  content:[...head('Frontend & Design Engineer'),{text:cl.date,margin:[0,40,0,12]},{text:cl.to.join('\n'),margin:[0,0,0,12]},{text:cl.subject,bold:true,margin:[0,0,0,14]},
+    {text:cl.greet,margin:[0,0,0,9]},...cl.paras.map(p=>({text:p,margin:[0,0,0,9]})),{text:cl.close,margin:[0,8,0,24]},{text:cl.sign,bold:true}]});
+
+const dl=document.getElementById('dl'),note=document.getElementById('note');
+let downloads=null;
+const ready=()=>!!(window.pdfMake&&pdfMake.createPdf);
+dl.addEventListener('click',()=>{
+  if(!downloads||!ready())return;
+  const isCv=cur==='cv';
+  dl.disabled=true;note.textContent='Building PDF…';
+  pdfMake.createPdf(isCv?cvDef():clDef()).getBlob(async blob=>{
+    try{
+      await downloads.save({filename:isCv?'Himanshu-Rawat-CV.pdf':'Himanshu-Rawat-Cover-Letter.pdf',data:blob});
+      note.textContent='';
+    }catch(e){
+      note.textContent=e&&e.code==='declined'?'Download cancelled.':e&&e.code==='rate_limited'?'A download prompt is already open.':'Download is not available in this view. Open the page on claude.ai in a browser.';
+    }finally{dl.disabled=false;}
+  });
+});
+(async()=>{
+  try{downloads=window.claude&&claude.use?await claude.use('downloads'):null;}catch(e){downloads=null;}
+  if(downloads){dl.hidden=false;}else{note.textContent='PDF download works when this page is opened on claude.ai.';}
+})();
+}
+</script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdfmake/0.2.10/pdfmake.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdfmake/0.2.10/vfs_fonts.min.js"></script>
+</body>
+</html>

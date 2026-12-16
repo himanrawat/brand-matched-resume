@@ -1,0 +1,25 @@
+:root {
+  --color-secondary: rgb(0, 0, 0);
+  --font-heading: Jumbo Mindset Slim;
+  --font-body: Jumbo Mindset Slim;
+  --space-1: 1px;
+  --space-2: 2px;
+  --space-3: 3px;
+  --space-4: 4px;
+  --space-5: 5px;
+  --space-6: 6px;
+  --space-7: 7px;
+  --space-8: 8px;
+  --space-9: 10px;
+  --space-10: 12px;
+  --space-11: 15px;
+  --space-12: 16px;
+  --space-13: 20px;
+  --space-14: 25px;
+  --space-15: 28px;
+  --space-16: 30px;
+  --space-17: 32px;
+  --space-18: 40px;
+  --space-19: 52px;
+  --space-20: 64px;
+}
